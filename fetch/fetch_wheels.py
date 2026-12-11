@@ -32,8 +32,11 @@ for req in sorted((ROOT / "fetch/requests").glob("*.txt")):
     text = req.read_text()
     pkgs = [re.split(r"\s+#", l, maxsplit=1)[0].strip() for l in text.splitlines()]
     pkgs = [p for p in pkgs if p and not p.startswith("#")]
+    # version-pinned lines (e.g. matplotlib<3.11) also constrain every other package's dependencies
+    cons = pathlib.Path(tempfile.mkstemp(suffix=".txt")[1])
+    cons.write_text("\n".join(p for p in pkgs if re.search(r"[<>=!~]", p)) + "\n")
     for p in pkgs:  # one by one so a single failure does not stop the set
-        r = subprocess.run([sys.executable, "-m", "pip", "wheel", "-q", "--wheel-dir", str(out), p],
+        r = subprocess.run([sys.executable, "-m", "pip", "wheel", "-q", "-c", str(cons), "--wheel-dir", str(out), p],
                            capture_output=True, text=True)
         status = "ok" if r.returncode == 0 else "FAILED: " + (r.stderr.strip().splitlines() or ["?"])[-1]
         report.append(f"{name}: {p}: {status}")
