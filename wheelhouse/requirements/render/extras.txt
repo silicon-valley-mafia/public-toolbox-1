@@ -1,0 +1,11 @@
+# Optional plotting / diagram helpers; verify dependencies before shipping.
+squarify
+qrcode
+svgwrite
+colorcet
+palettable
+mplcyberpunk
+matplotlib-venn
+adjustText
+opensimplex
+xmlschema

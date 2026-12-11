@@ -1,0 +1,7 @@
+schemdraw
+vcdvcd
+pyvcd
+pyverilog
+veriloggen
+cocotb
+cocotb-bus

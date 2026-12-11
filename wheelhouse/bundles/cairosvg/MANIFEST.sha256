@@ -1,0 +1,13 @@
+# Binary integrity manifest for RFAST render stack
+# Binary payloads have not been uploaded. Append only measured values after staging.
+# Package | Version | file | bytes | SHA-256 | source
+CairoSVG | 2.8.2 | pending | pending | pending | https://pypi.org/project/CairoSVG/2.8.2/
+cairocffi | pending | pending | pending | pending | https://pypi.org/project/cairocffi/
+tinycss2 | pending | pending | pending | pending | https://pypi.org/project/tinycss2/
+cssselect2 | pending | pending | pending | pending | https://pypi.org/project/cssselect2/
+webencodings | pending | pending | pending | pending | https://pypi.org/project/webencodings/
+pptx-glimpse | 5.3.1 | pptx-glimpse-runtime.tar.xz | pending | pending | https://www.npmjs.com/package/pptx-glimpse
+xmlschema | pending | pending | pending | pending | https://pypi.org/project/xmlschema/
+ECMA-376 Part 4 | Transitional | ecma376-part4-transitional-xsd.zip | pending | pending | https://www.ecma-international.org/
+Fonts | pending | fonts-ofl-apache.tar.xz | pending | pending | per-font upstream licence
+Icons | pending | icons-svg.tar.xz | pending | pending | Lucide / Tabler / Feather / Phosphor upstream

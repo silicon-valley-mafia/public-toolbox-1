@@ -1,0 +1,156 @@
+﻿VLSI Python Wheelhouse
+======================
+
+Target OS: Azure Linux 3.0
+Target architecture: x86_64
+Target Python: CPython 3.12
+Target ABI: cp312
+Target glibc: 2.38
+Primary platform: manylinux_2_17_x86_64
+Fallback platform: manylinux2014_x86_64
+
+Packages:
+  beautifulsoup4
+  click
+  cocotb
+  cocotb-bus
+  hdlparse
+  jinja2
+  liberty-parser
+  lxml
+  matplotlib
+  networkx
+  numpy
+  openpyxl
+  pandas
+  pdfplumber
+  Pillow
+  PyMuPDF
+  pypdf
+  pyvcd
+  pyverilog
+  pyyaml
+  requests
+  rich
+  schemdraw
+  scipy
+  sympy
+  tqdm
+  typer
+  vcdvcd
+  veriloggen
+
+Artifacts:
+
+wheels\core\beautifulsoup4-4.15.0-py3-none-any.whl
+  SHA256: D6F88DE62E1D4E38ECB1077EB9724CD0EFF29D2A08CA16A401E9B9E93F117CF9
+  Size: 109924 bytes
+
+wheels\core\click-8.5.0-py3-none-any.whl
+  SHA256: 255BC9599CF7748B4B1A446CCC735421BD08A2AE529A8B88597D3DE5664EE360
+  Size: 125251 bytes
+
+wheels\core\jinja2-3.1.6-py3-none-any.whl
+  SHA256: 85ECE4451F492D0C13C5DD7C13A64681A86AFAE63A5F347908DAF103CE6D2F67
+  Size: 134899 bytes
+
+wheels\core\lxml-6.1.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: 379F8A75CF6EB7EEF0AF074B55F49AB73B868388A98DE14646ABCDFA4564BB11
+  Size: 5105247 bytes
+
+wheels\core\matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: DF4F7784ACA81A94F254C0A2767D592EE25F407E488F5FA7203E51093FB6CA27
+  Size: 9860353 bytes
+
+wheels\core\networkx-3.7-py3-none-any.whl
+  SHA256: E3FD2C13A7814CEE3746340D8D7F8598A67F16A58BF47FB7F8793FAB6EFCA1B0
+  Size: 2142205 bytes
+
+wheels\core\numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  SHA256: FD83C01228A688733F1DED5201C678F0C53ECC1006FFBC404DB9F7A899AC6249
+  Size: 16527618 bytes
+
+wheels\core\openpyxl-3.1.5-py2.py3-none-any.whl
+  SHA256: 5282C12B107BFFEEF825F4617DC029AFAF41D0EA60823BBB665EF3079DC79DE2
+  Size: 250910 bytes
+
+wheels\core\pandas-2.3.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  SHA256: 96D31A6B4354E3B9B8A2C848AF75D31DA390657E3AC6F30C05C82068B9ED79B9
+  Size: 11987803 bytes
+
+wheels\core\pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+  SHA256: BA1CC08A7CCDE2D2EC775841541641E4548226580AB850948CBFDA66A1BEFCDC
+  Size: 807870 bytes
+
+wheels\core\requests-2.34.2-py3-none-any.whl
+  SHA256: 2A0D60C172F83AC6AB31E4554906C0F3B3588D37B5CB939B1C061F4907E278E0
+  Size: 73075 bytes
+
+wheels\core\rich-15.0.0-py3-none-any.whl
+  SHA256: 33BD4EF74232FB73FE9279A257718407F169C09B78A87AD3D296F548E27DE0BB
+  Size: 310654 bytes
+
+wheels\core\scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: 72D1717FD3B5E6EC747327CE9BDA32D5463F472C9DCE9F54499E81FBD50245A1
+  Size: 35676692 bytes
+
+wheels\core\sympy-1.14.0-py3-none-any.whl
+  SHA256: E091CC3E99D2141A0BA2847328F5479B05D94A6635CB96148CCB3F34671BD8F5
+  Size: 6299353 bytes
+
+wheels\core\tqdm-4.70.1-py3-none-any.whl
+  SHA256: C293E525E6FEF9C20E8728FD4612DF02A0AA31BB5FE91ECD93E123B1B7BFFA73
+  Size: 80199 bytes
+
+wheels\core\typer-0.27.2-py3-none-any.whl
+  SHA256: B3A5FC4342D5FC8FDA8FC3010B1CF117E9249AAB7FAE800C2EFF62FD3842D97D
+  Size: 123130 bytes
+
+wheels\document\pdfplumber-0.11.10-py3-none-any.whl
+  SHA256: 7741EA81BF165B474B153E6789D10D18E06B6DDCF3EC84289C3EF2FED6802580
+  Size: 60047 bytes
+
+wheels\document\pillow-12.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: B86024E52A1B269467A802258C25521E6D742349D760728092E1BC2D135B4D76
+  Size: 8094744 bytes
+
+wheels\document\pymupdf-1.26.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: A3F6A45FCF8177763A2629A2AB2CAD326E8950A0D120B174B56369365355A2A7
+  Size: 24052460 bytes
+
+wheels\document\pypdf-6.19.0-py3-none-any.whl
+  SHA256: 7E5D6E730E7DAE87D560A2CEE218B852F6498C8BE61966F3CD02EAD971E48D14
+  Size: 395480 bytes
+
+wheels\optional\cocotb_bus-0.3.0-py3-none-any.whl
+  SHA256: B4F06CCE2462A8F9487B42C46B0FF3AFD253F0FA4F67A0C382EBE0BA614229EB
+  Size: 36206 bytes
+
+wheels\optional\liberty_parser-0.0.4-py3-none-any.whl
+  SHA256: 8C6D86167D14BEC73AC3F4E86C214560A7400C453C90486ED7E5A60C4AF6DA35
+  Size: 21238 bytes
+
+wheels\vlsi\cocotb-2.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  SHA256: 959EB79C76214162F726FDC52EEA75DAC0DDC907792343B00AEADA40432D4920
+  Size: 4840033 bytes
+
+wheels\vlsi\pyvcd-0.5.0-py3-none-any.whl
+  SHA256: DEC595B73328A198CCB9981C6A9E9CD09B3C9B60CD42FBA12105DB9C41CE894D
+  Size: 27069 bytes
+
+wheels\vlsi\pyverilog-1.3.0.tar.gz
+  SHA256: 59D93E9004EBE9E713E2FD6A9784A09E2D6B3C098091FD367795EB20329AE4A8
+  Size: 136389 bytes
+
+wheels\vlsi\schemdraw-0.23-py3-none-any.whl
+  SHA256: B6AF33CF175FB7692ED3F71B5D2702C400E009AE26EFE76C6FA4F85D34E0FAC5
+  Size: 152475 bytes
+
+wheels\vlsi\vcdvcd-2.6.0-py3-none-any.whl
+  SHA256: D78A81BB7015F7C2564553624FD059C876FA4ACA26FF1646E752A1FA06B18000
+  Size: 12075 bytes
+
+wheels\vlsi\veriloggen-2.3.0.tar.gz
+  SHA256: 3776BF14A3ED2483DC0CA76C5F541BF5322353A34C29723F917CEFF0139E10B3
+  Size: 2485597 bytes
+

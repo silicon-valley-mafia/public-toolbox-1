@@ -1,0 +1,6 @@
+# Python 3.12 / Linux x86_64. Resolve compatible wheels on a connected staging host.
+CairoSVG==2.8.2
+cairocffi
+tinycss2
+cssselect2
+webencodings

@@ -1,0 +1,13 @@
+﻿python-pptx
+Pillow
+lxml
+CairoSVG
+svglib
+reportlab
+defusedxml
+fonttools
+cairocffi
+cssselect2
+tinycss2
+webencodings
+pymupdf

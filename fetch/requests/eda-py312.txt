@@ -1,0 +1,9 @@
+# Coach request 2026-12-11 (VLSI study, Linux x86_64, CPython 3.12)
+yowasp-yosys        # Yosys as WebAssembly: synthesis checks without a compiler (pulls its own wasmtime)
+wavedrom            # timing diagrams (SVG)
+svgwrite
+pyslang             # SystemVerilog parse / lint
+pyverilog==1.3.0    # Verilog AST / dataflow (needs iverilog for its preprocessor)
+xmlschema           # validate generated docx/pptx XML
+quine-mccluskey     # logic minimisation checks
+pyeda               # BDD / espresso minimisation (kept only if a portable wheel exists - none today)

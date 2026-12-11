@@ -1,0 +1,16 @@
+numpy
+scipy
+pandas
+matplotlib
+sympy
+networkx
+pyyaml
+jinja2
+lxml
+beautifulsoup4
+openpyxl
+rich
+click
+typer
+tqdm
+requests

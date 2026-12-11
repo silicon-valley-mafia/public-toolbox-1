@@ -1,0 +1,75 @@
+{
+  "bundle": "cairosvg-wheels.tar.xz",
+  "archive_size": 7582832,
+  "archive_sha256": "a586cfbb0ffd0afc33ec6f96de9afbc4ca0c124431a1686fcb56788b036aa0f7",
+  "part_count": 9,
+  "parts": [
+    {
+      "name": "cairosvg-wheels.tar.xz.part000",
+      "size": 842537,
+      "sha256": "309387b0cb503f88850961c9986bcdb2666fae7b03eb6af853560c1c0256b714"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part001",
+      "size": 842537,
+      "sha256": "0c5d21fe765eeb5dfcce79c7e2a398be86a7292eb48a07b3c81aff342331e2bb"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part002",
+      "size": 842537,
+      "sha256": "8f31ab91daaff91290401d4c465e9727d872c4c761d285322971ec96ede192e5"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part003",
+      "size": 842537,
+      "sha256": "48eab0b12c0e4299d30f051c2917d52d5793d22b36051626ab9fd5ac53d32455"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part004",
+      "size": 842537,
+      "sha256": "1877bcb48e243e1c37a9471a0b997d046eb5952bfb684df10e22aad265bb9777"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part005",
+      "size": 842537,
+      "sha256": "478803e02305907bd049655d52b4e22d2029083a274e0cdc37e54b2aba9f3e7e"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part006",
+      "size": 842537,
+      "sha256": "b85c6e3a913a915fb6a86bba117ffa3f556bc936965e212dae33ddf1a311dec4"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part007",
+      "size": 842537,
+      "sha256": "1a87d90519b09fed0f01338cbbc0b0fe45fac06bfaa8112fc98161c7ba42811c"
+    },
+    {
+      "name": "cairosvg-wheels.tar.xz.part008",
+      "size": 842536,
+      "sha256": "361e04e36adee7a62b022e04da714d131af379f915d5ea6ac8124a1ff6e98886"
+    }
+  ],
+  "packages": {
+    "cairocffi": "1.7.1",
+    "cairosvg": "2.8.2",
+    "cffi": "2.1.1",
+    "cssselect2": "0.10.1",
+    "defusedxml": "0.7.1",
+    "pillow": "13.0.0",
+    "pycparser": "3.12",
+    "tinycss2": "1.5.1",
+    "webencodings": "0.6.1"
+  },
+  "wheel_sha256": {
+    "cairocffi-1.7.1-py3-none-any.whl": "9803a0e11f6c962f3b0ae2ec8ba6ae45e957a146a004697a1ac1bbf16b073b3f",
+    "cairosvg-2.8.2-py3-none-any.whl": "eab46dad4674f33267a671dce39b64be245911c901c70d65d2b7b0821e852bf5",
+    "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "cssselect2-0.10.1-py3-none-any.whl": "25cc4494d55985d6a6da359be48da6ce98c28dcbafa2314c383ace3fc32ec868",
+    "defusedxml-0.7.1-py2.py3-none-any.whl": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+    "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+    "pycparser-3.12-py3-none-any.whl": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "tinycss2-1.5.1-py3-none-any.whl": "3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661",
+    "webencodings-0.6.1-py3-none-any.whl": "7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b"
+  }
+}

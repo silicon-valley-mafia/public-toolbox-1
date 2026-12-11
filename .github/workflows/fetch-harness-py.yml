@@ -1,0 +1,33 @@
+# Fetch the exact claude.ai sandbox Python set (fetch/requests-exact/*.txt) into
+# wheelhouse/wheels/<set>/, smoke-test offline, enforce < 100 MB files, commit.
+name: fetch-harness-py
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests-exact/**", "fetch/fetch_harness.py", "fetch/smoke_harness.sh", ".github/workflows/fetch-harness-py.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-harness-py
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        run: python -m pip -q install -U pip wheel && python fetch/fetch_harness.py
+      - name: Smoke test (offline install + imports)
+        run: bash fetch/smoke_harness.sh && cat wheelhouse/wheels/harness-py312/SMOKE.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Size rule (every file < 100 MB)
+        run: python fetch/size_guard.py --fix wheelhouse && python fetch/size_guard.py --check .
+      - name: Commit in < 900 MB pushes
+        run: |
+          cat fetch-report.txt >> "$GITHUB_STEP_SUMMARY"
+          du -sh wheelhouse/wheels/harness-py312 | tee -a "$GITHUB_STEP_SUMMARY"
+          bash fetch/commit_batches.sh "fetch-harness-py" wheelhouse/wheels/harness-py312 wheelhouse/requirements

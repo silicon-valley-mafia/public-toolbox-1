@@ -1,0 +1,41 @@
+# Fetch the wheel sets listed in fetch/requests/*.txt, smoke-test them offline,
+# split big files into store/parts and commit. Public repo => free minutes.
+name: fetch-wheels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests/**", "fetch/fetch_wheels.py", "fetch/smoke_eda.sh", "fetch/store_parts.py", ".github/workflows/fetch-wheels.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-wheels
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        env:
+          SOURCE_DATE_EPOCH: "315532800"   # fixed zip timestamps => a rebuilt sdist wheel is byte-identical
+        run: python -m pip -q install -U pip wheel && python fetch/fetch_wheels.py
+      - name: Smoke test (offline install + use)
+        run: bash fetch/smoke_eda.sh
+      - name: Size rule (every file < 100 MB)
+        run: python fetch/size_guard.py --fix wheelhouse && python fetch/size_guard.py --check .
+      - name: Store parts for files over 950,000 bytes
+        run: python fetch/store_parts.py $(find wheelhouse/wheels/eda-py312 -name "*.whl" | sort)
+      - name: Commit
+        run: |
+          cat fetch-report.txt >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wheelhouse store
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "fetch-wheels: $(ls fetch/requests | tr '\n' ' ')"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done; exit 1
