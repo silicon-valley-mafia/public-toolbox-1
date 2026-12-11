@@ -1,8 +1,10 @@
 # chatgpt-py313-tool - fetch report
 
-Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 55: OK 54, skipped (>= 100 MB) 0, failed 1.
+Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 55: OK 54 (of them split into 95 MB parts: 0), failed 1.
 
 Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-py313-tool <package>`
+
+Split wheels (>= 100 MB): first `cat <wheel>.part?? > <wheel> && sha256sum -c <wheel>.parts.sha256`.
 
 | Package | Result | Detail |
 |---|---|---|

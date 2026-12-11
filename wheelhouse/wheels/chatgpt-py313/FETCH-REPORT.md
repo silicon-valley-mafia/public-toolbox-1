@@ -1,8 +1,10 @@
 # chatgpt-py313 - fetch report
 
-Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 507: OK 497, skipped (>= 100 MB) 4, failed 6.
+Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 507: OK 501 (of them split into 95 MB parts: 4), failed 6.
 
 Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-py313 <package>`
+
+Split wheels (>= 100 MB): first `cat <wheel>.part?? > <wheel> && sha256sum -c <wheel>.parts.sha256`.
 
 | Package | Result | Detail |
 |---|---|---|
@@ -249,7 +251,7 @@ Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-
 | `numexpr==2.14.1` | OK | numexpr-2.14.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl |
 | `numpy-financial==1.0.0` | OK | numpy_financial-1.0.0-py3-none-any.whl |
 | `numpy==2.3.5` | OK | numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl |
-| `nvidia-nccl-cu12==2.30.4` | SKIPPED | nvidia_nccl_cu12-2.30.4-py3-none-manylinux_2_18_x86_64.whl is 300164158 bytes (>= 100 MB rule) |
+| `nvidia-nccl-cu12==2.30.4` | OK (split) | nvidia_nccl_cu12-2.30.4-py3-none-manylinux_2_18_x86_64.whl is 300164158 bytes: stored as 95 MB parts, join before installing |
 | `oauthlib==3.3.1` | OK | oauthlib-3.3.1-py3-none-any.whl |
 | `odfpy==1.4.1` | OK (built, pure) | odfpy-1.4.1-py2.py3-none-any.whl |
 | `omegaconf==2.3.0` | OK | omegaconf-2.3.0-py3-none-any.whl |
@@ -458,7 +460,7 @@ Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-
 | `tomlkit==0.13.3` | OK | tomlkit-0.13.3-py3-none-any.whl |
 | `toolz==1.1.0` | OK | toolz-1.1.0-py3-none-any.whl |
 | `torch-audiomentations==0.12.0` | OK | torch_audiomentations-0.12.0-py3-none-any.whl |
-| `torch==2.10.0+cpu` | SKIPPED | torch-2.10.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl is 188942509 bytes (>= 100 MB rule) |
+| `torch==2.10.0+cpu` | OK (split) | torch-2.10.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl is 188942509 bytes: stored as 95 MB parts, join before installing |
 | `torch_pitch_shift==1.2.5` | OK | torch_pitch_shift-1.2.5-py3-none-any.whl |
 | `torchaudio==2.10.0+cpu` | OK | torchaudio-2.10.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl |
 | `torchcodec==0.10.0` | OK | torchcodec-0.10.0-cp313-cp313-manylinux_2_28_x86_64.whl |
@@ -489,7 +491,7 @@ Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-
 | `uv==0.10.0` | OK | uv-0.10.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl |
 | `uvicorn==0.48.0` | OK | uvicorn-0.48.0-py3-none-any.whl |
 | `uvloop==0.22.1` | OK | uvloop-0.22.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl |
-| `vtk==9.6.2` | SKIPPED | vtk-9.6.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl is 146027814 bytes (>= 100 MB rule) |
+| `vtk==9.6.2` | OK (split) | vtk-9.6.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl is 146027814 bytes: stored as 95 MB parts, join before installing |
 | `wasabi==1.1.3` | OK | wasabi-1.1.3-py3-none-any.whl |
 | `watchfiles==1.2.0` | OK | watchfiles-1.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl |
 | `wcwidth==0.7.0` | OK | wcwidth-0.7.0-py3-none-any.whl |
@@ -506,7 +508,7 @@ Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-
 | `wsproto==1.3.2` | OK | wsproto-1.3.2-py3-none-any.whl |
 | `xarray-einstats==0.10.0` | OK | xarray_einstats-0.10.0-py3-none-any.whl |
 | `xarray==2026.4.0` | OK | xarray-2026.4.0-py3-none-any.whl |
-| `xgboost==3.1.3` | SKIPPED | xgboost-3.1.3-py3-none-manylinux_2_28_x86_64.whl is 115926894 bytes (>= 100 MB rule) |
+| `xgboost==3.1.3` | OK (split) | xgboost-3.1.3-py3-none-manylinux_2_28_x86_64.whl is 115926894 bytes: stored as 95 MB parts, join before installing |
 | `xlsxwriter==3.2.9` | OK | xlsxwriter-3.2.9-py3-none-any.whl |
 | `xml-python==0.4.3` | OK | xml_python-0.4.3-py3-none-any.whl |
 | `xyzservices==2026.3.0` | OK | xyzservices-2026.3.0-py3-none-any.whl |
