@@ -1,6 +1,6 @@
 # chatgpt-py313 - fetch report
 
-Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 507: OK 497, skipped (>= 100 MB) 3, failed 7.
+Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested 507: OK 497, skipped (>= 100 MB) 4, failed 6.
 
 Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-py313 <package>`
 
@@ -249,7 +249,7 @@ Install offline: `pip install --no-index --find-links wheelhouse/wheels/chatgpt-
 | `numexpr==2.14.1` | OK | numexpr-2.14.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl |
 | `numpy-financial==1.0.0` | OK | numpy_financial-1.0.0-py3-none-any.whl |
 | `numpy==2.3.5` | OK | numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl |
-| `nvidia-nccl-cu12==2.30.4` | FAILED | no portable wheel on PyPI and the local build is platform-specific (nvidia_nccl_cu12-2.30.4-py3-none-manylinux_2_18_x86_64.whl) |
+| `nvidia-nccl-cu12==2.30.4` | SKIPPED | nvidia_nccl_cu12-2.30.4-py3-none-manylinux_2_18_x86_64.whl is 300164158 bytes (>= 100 MB rule) |
 | `oauthlib==3.3.1` | OK | oauthlib-3.3.1-py3-none-any.whl |
 | `odfpy==1.4.1` | OK (built, pure) | odfpy-1.4.1-py2.py3-none-any.whl |
 | `omegaconf==2.3.0` | OK | omegaconf-2.3.0-py3-none-any.whl |
