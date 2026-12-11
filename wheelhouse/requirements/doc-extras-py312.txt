@@ -1,0 +1,12 @@
+# Coach request 2026-12-11 (RFAST doc/PPTX render stack, R-20..R-31; Linux x86_64, CPython 3.12)
+# import: squarify qrcode colorcet palettable mplcyberpunk matplotlib_venn adjustText opensimplex render_pptx
+matplotlib<3.11     # pin: mplcyberpunk 0.7.6 uses matplotlib.style.core, removed in matplotlib 3.11
+squarify            # treemaps
+qrcode              # QR codes (PNG via Pillow, SVG)
+colorcet            # perceptually uniform colour maps
+palettable          # colour palettes
+mplcyberpunk        # matplotlib neon style
+matplotlib-venn     # Venn diagrams
+adjustText          # non-overlapping matplotlib labels
+opensimplex         # noise textures for backgrounds
+render-pptx         # R-21: render .pptx slides to PNG with python-pptx + Pillow (BSD-3-Clause)
