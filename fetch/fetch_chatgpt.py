@@ -13,7 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIMIT = 100_000_000
 PLAT = ["manylinux_2_17_x86_64", "manylinux2014_x86_64", "manylinux_2_28_x86_64", "manylinux_2_34_x86_64",
         "manylinux_2_5_x86_64", "manylinux1_x86_64", "manylinux_2_12_x86_64", "manylinux_2_24_x86_64",
-        "manylinux_2_27_x86_64", "manylinux_2_31_x86_64", "manylinux_2_35_x86_64", "manylinux_2_39_x86_64"]
+        "manylinux_2_27_x86_64", "manylinux_2_31_x86_64", "manylinux_2_35_x86_64", "manylinux_2_39_x86_64",
+        "manylinux_2_18_x86_64", "manylinux_2_26_x86_64", "manylinux_2_29_x86_64", "manylinux_2_30_x86_64",
+        "manylinux_2_32_x86_64", "manylinux_2_36_x86_64", "manylinux_2_38_x86_64"]
 TORCH = "https://download.pytorch.org/whl/cpu"
 
 
