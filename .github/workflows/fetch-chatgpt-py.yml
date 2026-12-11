@@ -1,0 +1,37 @@
+# Fetch the ChatGPT sandbox Python 3.13 sets (fetch/requests-chatgpt/*.txt) into wheelhouse/wheels/<set>/.
+# Only wheels < 100 MB are kept (owner rule 2026-12-12); bigger ones are listed as skipped in FETCH-REPORT.md.
+name: fetch-chatgpt-py
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests-chatgpt/**", "fetch/fetch_chatgpt.py", ".github/workflows/fetch-chatgpt-py.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-chatgpt-py
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Fetch
+        run: python -m pip -q install -U pip wheel setuptools && python fetch/fetch_chatgpt.py
+      - name: Check (every kept wheel installs offline on Python 3.13, no deps)
+        run: |
+          for d in wheelhouse/wheels/chatgpt-py313*; do
+            n=$(ls "$d"/*.whl | wc -l)
+            python -m pip install -q --no-index --no-deps --target "/tmp/t-$(basename $d)" "$d"/*.whl && echo "$(basename $d): $n wheels install OK" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Size rule (every file < 100 MB)
+        run: python fetch/size_guard.py --check .
+      - name: Commit in < 900 MB pushes
+        run: |
+          cat fetch-report.txt >> "$GITHUB_STEP_SUMMARY"
+          du -sh wheelhouse/wheels/chatgpt-py313* | tee -a "$GITHUB_STEP_SUMMARY"
+          bash fetch/commit_batches.sh "fetch-chatgpt-py" wheelhouse/wheels/chatgpt-py313 wheelhouse/wheels/chatgpt-py313-tool
