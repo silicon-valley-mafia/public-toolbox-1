@@ -2,8 +2,9 @@
 """Fetch the ChatGPT sandbox Python sets (fetch/requests-chatgpt/<set>.txt, exact name==version pins, Python 3.13)
 into wheelhouse/wheels/<set>/.
 
-Owner rule (2026-12-12): only files UNDER 100 MB are kept - a wheel of 100,000,000 bytes or more is deleted and
-listed as "skipped (>= 100 MB)" instead of being split. Per package: a ready binary/pure wheel for CPython 3.13
+Owner rule (2026-12-12 02:18 IST): a wheel of 100,000,000 bytes or more is KEPT and the workflow splits it into
+95,000,000-byte parts (fetch/size_guard.py --fix): <wheel>.part01, .part02 ... + <wheel>.parts.sha256.
+Rebuild before installing: cat <wheel>.part?? > <wheel> && sha256sum -c <wheel>.parts.sha256. Per package: a ready binary/pure wheel for CPython 3.13
 manylinux x86_64 first; if PyPI has none, `pip wheel --no-deps` builds it here and keeps it only if it is pure
 (py3-none-any). `+cpu` pins use the PyTorch CPU index. Writes MANIFEST.txt and FETCH-REPORT.md per set.
 """
@@ -47,9 +48,9 @@ def one(pkg, out):
         if how == "built" and not w.name.endswith("-none-any.whl"):
             return pkg, "FAILED", "no portable wheel on PyPI and the local build is platform-specific (%s)" % w.name
         size = w.stat().st_size
-        if size >= LIMIT:
-            return pkg, "SKIPPED", "%s is %d bytes (>= 100 MB rule)" % (w.name, size)
         w.rename(out / w.name)
+        if size >= LIMIT:
+            return pkg, "OK (split)", "%s is %d bytes: stored as 95 MB parts, join before installing" % (w.name, size)
         return pkg, "OK" if how == "wheel" else "OK (built, pure)", w.name
 
 
@@ -58,8 +59,9 @@ for req in sorted((ROOT / "fetch/requests-chatgpt").glob("*.txt")):
     name = req.stem
     out = ROOT / "wheelhouse/wheels" / name
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.whl"):
-        old.unlink()
+    for pat in ("*.whl", "*.whl.part*", "*.whl.parts.sha256"):
+        for old in out.glob(pat):
+            old.unlink()
     pkgs = [re.split(r"\s+#", l, maxsplit=1)[0].strip() for l in req.read_text().splitlines()]
     pkgs = [p for p in pkgs if p and not p.startswith("#")]
     with cf.ThreadPoolExecutor(8) as ex:
@@ -70,12 +72,13 @@ for req in sorted((ROOT / "fetch/requests-chatgpt").glob("*.txt")):
     count = lambda s: sum(1 for r in res if r[1].startswith(s))
     md = [f"# {name} - fetch report", "",
           f"Source: ChatGPT sandbox inventory 2026-12-11 (Python 3.13.5). Requested {len(pkgs)}: "
-          f"OK {count('OK')}, skipped (>= 100 MB) {count('SKIPPED')}, failed {count('FAILED')}.", "",
+          f"OK {count('OK')} (of them split into 95 MB parts: {count('OK (split)')}), failed {count('FAILED')}.", "",
           "Install offline: `pip install --no-index --find-links wheelhouse/wheels/%s <package>`" % name, "",
+          "Split wheels (>= 100 MB): first `cat <wheel>.part?? > <wheel> && sha256sum -c <wheel>.parts.sha256`.", "",
           "| Package | Result | Detail |", "|---|---|---|"]
     md += [f"| `{p}` | {s} | {d.replace('|', '/')} |" for p, s, d in res]
     (out / "FETCH-REPORT.md").write_text("\n".join(md) + "\n")
     report.append(f"{name}: {len(wheels)} wheels kept of {len(pkgs)} requested; "
-                  f"skipped {count('SKIPPED')}, failed {count('FAILED')}")
+                  f"split {count('OK (split)')}, failed {count('FAILED')}")
 print("\n".join(report))
 pathlib.Path("fetch-report.txt").write_text("\n".join(report) + "\n")

@@ -1,5 +1,5 @@
 # Fetch the ChatGPT sandbox Python 3.13 sets (fetch/requests-chatgpt/*.txt) into wheelhouse/wheels/<set>/.
-# Only wheels < 100 MB are kept (owner rule 2026-12-12); bigger ones are listed as skipped in FETCH-REPORT.md.
+# Wheels >= 100 MB are split into 95 MB parts + .parts.sha256 (owner rule 2026-12-12 02:18 IST).
 name: fetch-chatgpt-py
 on:
   workflow_dispatch:
@@ -32,8 +32,8 @@ jobs:
             fi
             echo "$(basename $d): $n wheels install OK" | tee -a "$GITHUB_STEP_SUMMARY"
           done
-      - name: Size rule (every file < 100 MB)
-        run: python fetch/size_guard.py --check .
+      - name: Size rule (every file < 100 MB; bigger wheels become 95 MB parts)
+        run: python fetch/size_guard.py --fix wheelhouse/wheels && python fetch/size_guard.py --check .
       - name: Commit in < 900 MB pushes
         run: |
           cat fetch-report.txt >> "$GITHUB_STEP_SUMMARY"
